@@ -1,0 +1,16 @@
+DragonTower/[Ll]ibrary/
+DragonTower/[Tt]emp/
+DragonTower/[Oo]bj/
+DragonTower/[Bb]uild/
+DragonTower/[Bb]uilds/
+DragonTower/[Ll]ogs/
+DragonTower/[Uu]ser[Ss]ettings/
+DragonTower/LunaTemp/
+DragonTower/*.csproj
+DragonTower/*.sln
+DragonTower/*.slnx
+DragonTower/.vs/
+DragonTower/.idea/
+*.log
+test-results*.xml
+.superpowers/
