@@ -113,9 +113,10 @@ namespace DragonTower.Tests
             for (int i = 0; i < 3; i++) slots.Place(new Spool(4, 10));
             slots.Place(new Spool(0, 24));
             var events = new List<GameEvent>();
+            // Kafa sabit: RedFront'ta en fazla 11 birim sarılabilir; 10 tick × 0.1 sn = 10 sarım.
             for (int i = 0; i < 10; i++)
             {
-                slots.Tick(0.3f, body, events);
+                slots.Tick(0.1f, body, events);
                 Assert.AreEqual(0f, slots.JamTimer, 1e-4f);
             }
         }
