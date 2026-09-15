@@ -41,7 +41,13 @@ namespace DragonTower.Tests
             Assert.AreSame(Mats.Knit(0, false), Mats.Knit(0, false));
             Assert.AreNotSame(Mats.Knit(0, false), Mats.Knit(1, false));
             Assert.AreNotSame(Mats.Knit(0, false), Mats.Knit(0, true));
-            Assert.AreEqual(Palette.Yarn[2], Mats.Knit(2, false).GetColor("_BaseColor"));
+            // _BaseColor lineer renk uzayında gamma↔lineer dönüşümden geçer: float kayması olur.
+            var expected = Palette.Yarn[2];
+            var actual = Mats.Knit(2, false).GetColor("_BaseColor");
+            Assert.AreEqual(expected.r, actual.r, 1e-3f);
+            Assert.AreEqual(expected.g, actual.g, 1e-3f);
+            Assert.AreEqual(expected.b, actual.b, 1e-3f);
+            Assert.AreEqual(expected.a, actual.a, 1e-3f);
         }
 
         [Test]
