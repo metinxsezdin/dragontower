@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/DragonTower/Scenes/Spike.unity
-    guid: f22c32bfc135fba45861c69af0d5d427
+    path: Assets/DragonTower/Scenes/Main.unity
+    guid: 26a3c8aeb2b8a854d90267f07e4a37fe
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}
   m_UseUCBPForAssetBundles: 0

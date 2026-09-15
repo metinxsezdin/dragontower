@@ -19,9 +19,9 @@ namespace DragonTower
     {
         public const string KeyLightName = "Key";
         public const float CameraFov = 32f;
-        /// Başlangıç kadrajı; Task 14'te referans kareyle ayarlanır.
-        public static readonly Vector3 CameraPosition = new Vector3(0f, 5.2f, -13.2f);
-        public static readonly Vector3 CameraTarget = new Vector3(0f, 2.3f, 0f);
+        /// Task 14'te referans kareyle ayarlandı: kule genişliği kadrajın ~%60'ı olacak şekilde geri çekildi.
+        public static readonly Vector3 CameraPosition = new Vector3(0f, 6.2f, -17.6f);
+        public static readonly Vector3 CameraTarget = new Vector3(0f, 1.3f, 0f);
 
         public static World Build(Transform parent)
         {
