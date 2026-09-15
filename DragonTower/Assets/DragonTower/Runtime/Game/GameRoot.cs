@@ -9,6 +9,7 @@ namespace DragonTower
     {
         public const uint Seed = 20260915u;
         const float HintDelay = 3f;
+        const float HintRecheckSeconds = 0.5f;
         const float WinSeconds = 2f;
         const float WinSinkUnits = 170f;
         const float ClimbSeconds = 0.9f;
@@ -26,6 +27,7 @@ namespace DragonTower
         DragonHeadRig headRig;
         readonly List<SpoolView> labelViews = new List<SpoolView>(12);
         float hintIdle;
+        float hintRecheck;
         int hintColumn = -1;
         bool booted, paused;
 
@@ -75,6 +77,7 @@ namespace DragonTower
             Hud.SetTimer(AdRules.RoundSeconds);
             Hud.SetDanger(0f);
             hintIdle = 0f;
+            hintRecheck = 0f;
             hintColumn = -1;
         }
 
@@ -93,7 +96,7 @@ namespace DragonTower
             BodyView.Tick(dt);
             thread.Tick(dt);
             input.Tick();
-            if (Live()) Hud.SetTimer(Flow.RoundLeft);
+            if (Live() || Flow.State == AdState.Won) Hud.SetTimer(Flow.RoundLeft);
             Hud.SetDanger(Session.Danger());
             UpdateLabels();
             UpdateHint(dt);
@@ -165,14 +168,29 @@ namespace DragonTower
         void UpdateHint(float dt)
         {
             if (!Live()) return;
+            bool tutorial = Flow.State == AdState.Tutorial;
             if (hintColumn >= 0)
             {
+                // Oynanışta ipucu sütunu 0.5 sn'de bir denetlenir: rengin açık birimi kalmadıysa el yeni sütuna geçer.
+                if (!tutorial)
+                {
+                    hintRecheck += dt;
+                    if (hintRecheck >= HintRecheckSeconds)
+                    {
+                        hintRecheck = 0f;
+                        if (Session.HintColumn() != hintColumn)
+                        {
+                            ResetHint();
+                            hintIdle = HintDelay;
+                            return;
+                        }
+                    }
+                }
                 var view = TrayView.QueueView(hintColumn, 0);
                 if (view == null) { ResetHint(); return; }
                 Hud.UpdateHand(ScreenOf(view));
                 return;
             }
-            bool tutorial = Flow.State == AdState.Tutorial;
             if (!tutorial)
             {
                 hintIdle += dt;
@@ -187,6 +205,7 @@ namespace DragonTower
         void ResetHint()
         {
             hintIdle = 0f;
+            hintRecheck = 0f;
             hintColumn = -1;
             if (Hud != null) Hud.HideHand();
         }

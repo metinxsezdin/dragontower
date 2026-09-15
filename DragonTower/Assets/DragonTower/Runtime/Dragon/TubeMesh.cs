@@ -79,7 +79,7 @@ namespace DragonTower
             Mesh.SetNormals(normals);
             Mesh.SetUVs(0, uvs);
             Mesh.subMeshCount = tris.Length;
-            for (int i = 0; i < tris.Length; i++) Mesh.SetTriangles(tris[i], i);
+            for (int i = 0; i < tris.Length; i++) Mesh.SetTriangles(tris[i], i, false);
             Mesh.RecalculateBounds();
         }
     }

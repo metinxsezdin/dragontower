@@ -20,6 +20,7 @@ namespace DragonTower
             public Mesh Mesh;
             public MeshRenderer Renderer;
             public Vector3[] Verts;
+            public Vector3[] Normals;
             public Vector3 From, To;
             public float Age;
             public bool Alive;
@@ -46,7 +47,7 @@ namespace DragonTower
             {
                 var go = Objects.Create("thread_" + i, typeof(MeshFilter), typeof(MeshRenderer));
                 go.transform.SetParent(parent, false);
-                var s = new Strand { Go = go, Mesh = new Mesh { name = "thread" }, Verts = new Vector3[Points * 2] };
+                var s = new Strand { Go = go, Mesh = new Mesh { name = "thread" }, Verts = new Vector3[Points * 2], Normals = new Vector3[Points * 2] };
                 s.Mesh.vertices = s.Verts;
                 s.Mesh.triangles = tris;
                 go.GetComponent<MeshFilter>().sharedMesh = s.Mesh;
@@ -123,7 +124,9 @@ namespace DragonTower
                 s.Verts[i * 2 + 1] = p + side * taper;
             }
             s.Mesh.vertices = s.Verts;
-            s.Mesh.RecalculateNormals();
+            Vector3 n = -view;
+            for (int i = 0; i < s.Normals.Length; i++) s.Normals[i] = n;
+            s.Mesh.normals = s.Normals;
             s.Mesh.RecalculateBounds();
         }
     }

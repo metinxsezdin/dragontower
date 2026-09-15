@@ -50,5 +50,16 @@ namespace DragonTower.Tests
             for (int i = 0; i < ThreadFx.PoolSize + 5; i++) fx.Spawn(Vector3.zero, Vector3.one, i % 5);
             Assert.AreEqual(ThreadFx.PoolSize, fx.ActiveCount());
         }
+
+        [Test]
+        public void NormalsAreUnitLength()
+        {
+            fx.Spawn(new Vector3(1f, 3f, -1f), new Vector3(0f, 0.5f, -3.4f), 1);
+            fx.Tick(ThreadFx.Duration * 0.5f);
+            var normals = fx.MeshAt(0).normals;
+            Assert.AreEqual(ThreadFx.Points * 2, normals.Length);
+            for (int i = 0; i < normals.Length; i++)
+                Assert.Less(Mathf.Abs(normals[i].magnitude - 1f), 1e-3f);
+        }
     }
 }

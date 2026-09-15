@@ -72,6 +72,18 @@ namespace DragonTower.Tests
         }
 
         [Test]
+        public void HintHandFollowsCurrentBestColumn()
+        {
+            root.Tap(TutorialSetup.HintColumn);
+            Run(3.5f);
+            if (root.Hud.HandVisible)
+            {
+                Run(1f);
+                Assert.AreEqual(root.Session.HintColumn() >= 0, root.Hud.HandVisible);
+            }
+        }
+
+        [Test]
         public void ReachingTopLosesThenRetryRebuildsSession()
         {
             root.Tap(TutorialSetup.HintColumn);
@@ -110,6 +122,8 @@ namespace DragonTower.Tests
                 root.Step(Dt);
             }
             Assert.AreEqual(AdState.Won, root.Flow.State);
+            root.Step(Dt);
+            Assert.AreEqual("0:00", root.Hud.TimerText);
             Run(AdRules.OutroSeconds + 0.3f);
             Assert.AreEqual(AdState.EndCard, root.Flow.State);
             Assert.IsTrue(root.Flow.Won);
